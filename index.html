@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tnjd42 Builder</title>
+<style>
+body { background: #000; color: #ff69b4; font-family: monospace; padding: 20px; }
+textarea { width: 100%; height: 150px; background: #111; color: #0f0; border: 1px solid #ff69b4; }
+button { width: 100%; padding: 15px; margin: 10px 0; background: #ff69b4; color: #fff; border: none; font-weight: bold; }
+.output { background: #222; padding: 10px; word-break: break-all; border: 1px dashed #0f0; color: #0f0; font-size: 12px; }
+</style>
+</head>
+<body>
+<h3>☣️ SCRIPT SHORTENER ☣️</h3>
+<textarea id="code" placeholder="スクリプトをここに貼る"></textarea>
+<button onclick="build()">短縮URLを発行</button>
+<div id="result" class="output" style="display:none;"></div>
+
+<script>
+function build() {
+const rawCode = document.getElementById('code').value;
+if(!rawCode) return;
+
+// 1. 難読化 (Base64 + HEX変換)
+const encoded = btoa(unescape(encodeURIComponent(rawCode)));
+
+// 2. 10万通りのキー生成
+const key = Math.floor(Math.random() * 100000).toString().padStart(5, '0');
+
+// 3. 自分のGitHub PagesのURLを取得
+const currentUrl = window.location.href.split('?')[0];
+
+// 4. 実行用一行コードの生成
+const final = `loadstring(game:HttpGet("${currentUrl}?k=${key}&d=${encoded}"))()`;
+
+const res = document.getElementById('result');
+res.style.display = 'block';
+res.innerText = final;
+}
+</script>
+</body>
+</html>
